@@ -1,0 +1,3 @@
+inputs:
+  nixpkgs:
+    url: github:NixOS/nixpkgs/4d32be5ef474bfdd57d7074c70e61e1f029b62af

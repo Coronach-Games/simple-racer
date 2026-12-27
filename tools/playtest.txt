@@ -1,0 +1,38 @@
+SIMPLE RACER  /  DRIVING LAB 03  /  CORONACH GAMES
+
+This is free practice, not a race. There's no finish screen. The question
+is: which car feels closest to the racer you had in mind?
+
+WINDOWS: Extract All, then run simple-racer-lab.exe. No installer or Godot
+required. This is an unsigned test build. If Windows blocks it, send the
+warning back to Beau rather than disabling any security settings.
+
+LINUX / STEAM DECK: Extract the ZIP. In Desktop Mode, mark the .x86_64
+file executable if necessary. Launch it directly or add it to Steam as a
+non-Steam game. Use the Gamepad layout. This isn't a Windows/Proton build.
+
+                    Xbox-style controller       Keyboard
+Gas / brake         RT / LT                     W / S
+Steering            Left stick                  A / D
+Reverse             A                           Down arrow
+Handbrake           X                           Space
+Switch handling     LB / RB                     Q / E
+Reset               Y                           R
+Line up for jump    D-pad Up                    J
+Show driving data   View                        T
+
+TRY THIS (about five minutes)
+1. Start on Arcade. Drive the straight and try the first bend.
+2. Reset, switch to Road, Rally or Chaos, and try the same turn. You can
+   change presets while moving. Try a little handbrake in a turn. SLIP
+   means the car is moving sideways, not just that you pressed the button.
+3. Press D-pad Up or J, then accelerate straight ahead. Yes, there's a jump!
+
+TEXT BEAU BACK (no account or form needed)
+Lab 03 / device + controller:
+My favorite preset and why:
+One moment the car didn't do what I expected:
+If you change ONE thing for the next build, make it:
+
+If you couldn't launch, that counts too. Send the exact message or a photo.
+Driving data stays on screen. Nothing is sent automatically.

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://player_car.tscn" id="1"]
+[ext_resource type="Script" path="res://lab/drive.gd" id="2"]
+[ext_resource type="Script" path="res://lab/field.gd" id="3"]
+[ext_resource type="Script" path="res://lab/display.gd" id="4"]
+
+[node name="ProvingGround" type="Node3D"]
+script = ExtResource("3")
+
+[node name="Car" parent="." instance=ExtResource("1")]
+position = Vector3(0, 0.45, 100)
+script = ExtResource("2")
+
+[node name="Display" type="CanvasLayer" parent="."]
+script = ExtResource("4")
