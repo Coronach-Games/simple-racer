@@ -1,5 +1,6 @@
 # hud.gd
 extends CanvasLayer
+class_name HUD
 
 # --- Node References ---
 @onready var _speed_label_value: Label = $VBoxContainer/SpeedDisplay/SpeedLabelValue
@@ -9,10 +10,10 @@ extends CanvasLayer
 @onready var _race_state_label: Label = $VBoxContainer/RaceStateLabel
 
 # --- Internal State ---
-var _current_fps: int = 0
+var _current_fps: float = 0
 var _display_time: float = 0.0
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	_update_fps()
 	_update_time_display()
 
@@ -37,7 +38,7 @@ func _update_fps() -> void:
 func show_race_state_message(message: String, duration: float = 2.0) -> void:
 	_race_state_label.text = message
 	var tween: Tween = create_tween()
-	tween.tween_property(_race_state_label, "modulate", Color(1, 1, 1, 1), 0.2) # Fade in
-	tween.tween_interval(duration)
-	tween.tween_property(_race_state_label, "modulate", Color(1, 1, 1, 0), 0.5) # Fade out
+	var _fade_in: PropertyTweener = tween.tween_property(_race_state_label, "modulate", Color(1, 1, 1, 1), 0.2) # Fade in
+	var _fade_interval: IntervalTweener = tween.tween_interval(duration)
+	var _fade_out: PropertyTweener = tween.tween_property(_race_state_label, "modulate", Color(1, 1, 1, 0), 0.5) # Fade out
 	_race_state_label.modulate = Color(1, 1, 1, 0) # Hide initially

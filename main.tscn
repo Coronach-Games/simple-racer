@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://dim7rlsujvt14"]
 
-[ext_resource type="Script" path="res://main.gd" id="1_a4tt5"]
+[ext_resource type="Script" uid="uid://d2cf2ayhq6iwe" path="res://main.gd" id="1_a4tt5"]
 [ext_resource type="PackedScene" uid="uid://dsv3nrjl0fb81" path="res://track.tscn" id="1_ab2oj"]
 [ext_resource type="PackedScene" uid="uid://bs756nq6mro5u" path="res://player_car.tscn" id="2_u8w67"]
 [ext_resource type="PackedScene" uid="uid://d2hc7hhhayqab" path="res://hud.tscn" id="3_ddnii"]
@@ -22,13 +22,15 @@ environment = SubResource("Environment_fosi8")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.707107, 0.5, -0.5, 0, 0.707107, 0.707107, 0.707107, -0.5, 0.5, 0, 0, 0)
+shadow_enabled = true
+shadow_reverse_cull_face = true
 
 [node name="World" type="Node3D" parent="."]
 
 [node name="Track" parent="World" instance=ExtResource("1_ab2oj")]
 
 [node name="PlayerCar" parent="World" instance=ExtResource("2_u8w67")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.4, -33.43)
 braking_force = 100.0
 turn_speed = 4.5
 

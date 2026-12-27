@@ -9,9 +9,9 @@ enum GameState { COUNTDOWN, RACING, FINISHED }
 @export var game_end_message_duration: float = 5.0 # How long the "Race Finished" message stays
 
 # --- Node References ---
-@onready var _player_car: CharacterBody3D = $World/PlayerCar
+@onready var _player_car: PlayerCar = $World/PlayerCar
 @onready var _track: Node3D = $World/Track
-@onready var _hud: CanvasLayer = $CanvasLayer/HUD
+@onready var _hud: HUD = $CanvasLayer/HUD
 
 # --- Internal Game State ---
 var _current_game_state: GameState = GameState.COUNTDOWN
@@ -20,15 +20,19 @@ var _countdown_timer: float = 0.0
 func _ready() -> void:
 	# Connect signals from PlayerCar to HUD
 	if _player_car and _hud:
-		_player_car.speed_changed.connect(_hud.update_speed)
-	
+		var _speed_changed_id: int = _player_car.speed_changed.connect(_hud.update_speed)
+
+	# Ensure the player car starts disabled
+	if _player_car:
+		_player_car.can_move = false
+
 	# Connect signals from Track to HUD and Main
 	if _track and _hud:
 		# Explicitly cast to Track to ensure type safety for Track's signals
 		var track_script: Track = _track as Track
-		track_script.lap_completed.connect(_on_track_lap_completed)
-		track_script.race_finished.connect(_on_track_race_finished)
-	
+		var _lap_completed_id: int = track_script.lap_completed.connect(_on_track_lap_completed)
+		var _race_finished_id: int = track_script.race_finished.connect(_on_track_race_finished)
+
 	_countdown_timer = countdown_time
 	_update_hud_lap_initial()
 	_hud.show_race_state_message("Get Ready!", 0.0) # Show message immediately
@@ -52,6 +56,9 @@ func _handle_game_state(delta: float) -> void:
 				(_track as Track).start_race()
 				_hud.show_race_state_message("GO!", 1.0)
 				print("Race started!")
+				if _player_car:
+					# Enable car movement
+					_player_car.can_move = true
 			elif _countdown_timer <= 3.0 and _countdown_timer > 2.0:
 				_hud.show_race_state_message("3", 0.9)
 			elif _countdown_timer <= 2.0 and _countdown_timer > 1.0:

@@ -26,10 +26,10 @@ var _next_checkpoint_index: int = 0
 func _ready() -> void:
 	# Ensure all checkpoints have their body_entered signal connected to this script
 	# This is a robust way to ensure connections even if you forget in the editor.
-	for i in range(_checkpoints.size()):
+	for i: int in range(_checkpoints.size()):
 		var checkpoint: Area3D = _checkpoints[i]
 		if not checkpoint.is_connected("body_entered", Callable(self, "_on_checkpoint_body_entered")):
-			checkpoint.body_entered.connect(_on_checkpoint_body_entered.bind(i))
+			var _reference_count: int = checkpoint.body_entered.connect(_on_checkpoint_body_entered.bind(i))
 	
 	_reset_race_state()
 
@@ -47,7 +47,7 @@ func start_race() -> void:
 		_is_race_active = true
 		print("Race started!")
 		# Optionally hide other checkpoints until they are the "next" one.
-		for i in range(1, _checkpoints.size()):
+		for i: int in range(1, _checkpoints.size()):
 			_set_checkpoint_visibility(i, false)
 
 func get_current_lap() -> int:
@@ -107,12 +107,12 @@ func _complete_lap() -> void:
 		race_finished.emit(current_race_time)
 		print("Race Finished! Total Time: %.2f" % current_race_time)
 		# Optionally, hide all checkpoints after race ends
-		for checkpoint in _checkpoints:
+		for checkpoint: Area3D in _checkpoints:
 			_set_checkpoint_visibility(_checkpoints.find(checkpoint), false)
 	else:
 		print("Starting Lap %d" % _current_lap)
 
-func _set_checkpoint_visibility(index: int, visible: bool) -> void:
+func _set_checkpoint_visibility(index: int, local_visible: bool) -> void:
 	if index >= 0 and index < _checkpoints.size():
 		var checkpoint_area: Area3D = _checkpoints[index]
 		# Find the MeshInstance3D or visual representation within the checkpoint Area3D
@@ -124,9 +124,9 @@ func _set_checkpoint_visibility(index: int, visible: bool) -> void:
 		# For now, we'll just print or rely on the debug draw for areas
 		# If you want a visual indicator, add a MeshInstance3D child to each Area3D
 		# and toggle its visibility here.
-		for child in checkpoint_area.get_children():
+		for child: Node3D in checkpoint_area.get_children():
 			if child is MeshInstance3D: # Assuming you add a visual mesh to checkpoints
-				child.visible = visible
+				child.visible = local_visible
 		
 		# A more robust way to visualize for the team during development:
 		# You can change the material/color of the collision shape itself,

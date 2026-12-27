@@ -1,12 +1,14 @@
-[gd_scene load_steps=10 format=3 uid="uid://dsv3nrjl0fb81"]
+[gd_scene load_steps=14 format=3 uid="uid://dsv3nrjl0fb81"]
 
-[ext_resource type="Script" path="res://track.gd" id="1_8kga7"]
+[ext_resource type="Script" uid="uid://dmfqc6wp8ysxa" path="res://track.gd" id="1_8kga7"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_cg4xh"]
-size = Vector2(100, 100)
+size = Vector2(400, 400)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c2xkp"]
 albedo_color = Color(0.0784314, 0.352941, 0.0941176, 1)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_mll3j"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aooqy"]
 albedo_color = Color(0.362829, 0.362829, 0.362829, 1)
@@ -32,16 +34,37 @@ no_depth_test = true
 vertex_color_use_as_albedo = true
 albedo_color = Color(0.0784314, 1, 0.0941176, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mll3j"]
+albedo_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_phvr8"]
+albedo_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="Curve3D" id="Curve3D_mll3j"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 78.2181, 0, 62.5311, -28.8053, 0, -32.747, 28.8053, 0, 32.747, 157.963, 0, 88.9107, 0, 0, 0, 0, 0, 0, 181.007, 0, 168.049),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
 [node name="Track" type="Node3D"]
 script = ExtResource("1_8kga7")
 
-[node name="Ground" type="MeshInstance3D" parent="."]
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("PlaneMesh_cg4xh")
+skeleton = NodePath("../../root/@EditorNode@21272/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11482/@VSplitContainer@11134/@HSplitContainer@11136/@HSplitContainer@11138/@Control@11139/@SubViewportContainer@11140/@SubViewport@11141/Track")
 surface_material_override/0 = SubResource("StandardMaterial3D_c2xkp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("WorldBoundaryShape3D_mll3j")
 
 [node name="Walls" type="CSGCombiner3D" parent="."]
 
 [node name="Wall1" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40.5287)
+size = Vector3(15, 5, 1)
 material = SubResource("StandardMaterial3D_aooqy")
 
 [node name="StartFinishLine" type="Area3D" parent="."]
@@ -59,5 +82,45 @@ surface_material_override/0 = SubResource("StandardMaterial3D_0og2w")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Checkpoint1"]
 mesh = SubResource("BoxMesh_rvbv5")
 surface_material_override/0 = SubResource("StandardMaterial3D_b07kf")
+
+[node name="Road" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Road"]
+transform = Transform3D(15, 0, 0, 0, 0.5, 0, 0, 0, 40, 0, 0, -20)
+material = SubResource("StandardMaterial3D_mll3j")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Road"]
+transform = Transform3D(13.5946, 0, 16.9047, 0, 0.5, 0, -6.33927, 0, 36.2523, 7.14126, 1.52588e-05, 14.6195)
+material = SubResource("StandardMaterial3D_mll3j")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Road"]
+transform = Transform3D(9.64181, 0, 30.6418, 0, 0.5, 0, -11.4907, 0, 25.7115, 29.1493, 1.52588e-05, 43.1432)
+material = SubResource("StandardMaterial3D_mll3j")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Road"]
+transform = Transform3D(3.88229, 0, 38.637, 0, 0.5, 0, -14.4889, 0, 10.3528, 60.1114, 1.52588e-05, 59.3719)
+material = SubResource("StandardMaterial3D_mll3j")
+
+[node name="First_right_curve" type="CSGPolygon3D" parent="Road"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.1475, 0, 0)
+polygon = PackedVector2Array(0, 0, 0, 0.1, 0.1, 0.1, 0.1, 0)
+mode = 2
+path_node = NodePath("../curve_path")
+path_interval_type = 0
+path_interval = 0.37
+path_simplify_angle = 0.0
+path_rotation = 2
+path_rotation_accurate = false
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+smooth_faces = true
+material = SubResource("StandardMaterial3D_phvr8")
+
+[node name="curve_path" type="Path3D" parent="Road"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.51606)
+curve = SubResource("Curve3D_mll3j")
 
 [connection signal="body_entered" from="Checkpoint1" to="." method="_on_checkpoint_1_body_entered"]
